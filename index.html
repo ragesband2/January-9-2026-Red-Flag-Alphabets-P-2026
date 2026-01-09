@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Flag Alphabets: P 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 0, 0, 0.2);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #f0f0f0;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        th {
+            background: rgba(255, 0, 0, 0.3);
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .red-flag-item {
+            cursor: pointer;
+            position: relative;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .red-flag-item:hover {
+            background: rgba(255, 0, 0, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .red-flag-item.speaking {
+            background: rgba(255, 0, 0, 0.4);
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 0, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); }
+        }
+        
+        .image-container {
+            width: 100px;
+            height: 100px;
+            overflow: hidden;
+            border-radius: 50%;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .red-flag-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 2s ease;
+            filter: hue-rotate(0deg) saturate(100%);
+        }
+        
+        .red-flag-image:hover {
+            filter: hue-rotate(180deg) saturate(150%);
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background: rgba(255, 0, 0, 0.3);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            background: rgba(255, 0, 0, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            border-radius: 5px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            th, td {
+                padding: 10px;
+                font-size: 0.9rem;
+            }
+            
+            .image-container {
+                width: 70px;
+                height: 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Red Flag Alphabets: P 2026</h1>
+            <p class="subtitle">Mga senyales na dapat bantayan sa relasyon</p>
+        </header>
+        
+        <div class="controls">
+            <button id="maleVoiceBtn">Gamitin ang Lalaking Boses</button>
+            <button id="femaleVoiceBtn">Gamitin ang Babaeng Boses</button>
+        </div>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bilang</th>
+                        <th>Red Flag</th>
+                        <th>Image</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td><span class="red-flag-item" data-text="Past">Past</span></td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/past123/200/200.jpg" alt="Past" class="red-flag-image"></div></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td><span class="red-flag-item" data-text="Pass">Pass</span></td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/pass456/200/200.jpg" alt="Pass" class="red-flag-image"></div></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td><span class="red-flag-item" data-text="Platonic relationship">Platonic relationship</span></td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/platonic789/200/200.jpg" alt="Platonic relationship" class="red-flag-image"></div></td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td><span class="red-flag-item" data-text="Pangangalunya">Pangangalunya</span></td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/pangangalunya012/200/200.jpg" alt="Pangangalunya" class="red-flag-image"></div></td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td><span class="red-flag-item" data-text="Pessimistic">Pessimistic</span></td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/pessimistic345/200/200.jpg" alt="Pessimistic" class="red-flag-image"></div></td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td><span class="red-flag-item" data-text="Pero pag taken alis ako sa party">Pero pag taken alis ako sa party</span></td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/party678/200/200.jpg" alt="Pero pag taken alis ako sa party" class="red-flag-image"></div></td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td><span class="red-flag-item" data-text="Puso 100% wasak">Puso 100% wasak</span></td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/puso901/200/200.jpg" alt="Puso 100% wasak" class="red-flag-image"></div></td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td><span class="red-flag-item" data-text="Past vs present">Past vs present</span></td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/pastpresent234/200/200.jpg" alt="Past vs present" class="red-flag-image"></div></td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td><span class="red-flag-item" data-text="Puppy love">Puppy love</span></td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/puppy567/200/200.jpg" alt="Puppy love" class="red-flag-image"></div></td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td><span class="red-flag-item" data-text="Pakgirl">Pakgirl</span></td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/pakgirl890/200/200.jpg" alt="Pakgirl" class="red-flag-image"></div></td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td><span class="red-flag-item" data-text="Playgirl cheater ayaw na niya">Playgirl cheater ayaw na niya</span></td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/playgirl123/200/200.jpg" alt="Playgirl cheater ayaw na niya" class="red-flag-image"></div></td>
+                    </tr>
+                    <tr>
+                        <td>12</td>
+                        <td><span class="red-flag-item" data-text="Pretention">Pretention</span></td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/pretention456/200/200.jpg" alt="Pretention" class="red-flag-image"></div></td>
+                    </tr>
+                    <tr>
+                        <td>13</td>
+                        <td><span class="red-flag-item" data-text="Pagpapanggap">Pagpapanggap</span></td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/pagpapanggap789/200/200.jpg" alt="Pagpapanggap" class="red-flag-image"></div></td>
+                    </tr>
+                    <tr>
+                        <td>14</td>
+                        <td><span class="red-flag-item" data-text="Pain">Pain</span></td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/pain012/200/200.jpg" alt="Pain" class="red-flag-image"></div></td>
+                    </tr>
+                    <tr>
+                        <td>15</td>
+                        <td><span class="red-flag-item" data-text="Papalitan">Papalitan</span></td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/papalitan345/200/200.jpg" alt="Papalitan" class="red-flag-image"></div></td>
+                    </tr>
+                    <tr>
+                        <td>16</td>
+                        <td><span class="red-flag-item" data-text="Pagdududa">Pagdududa</span></td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/pagdududa678/200/200.jpg" alt="Pagdududa" class="red-flag-image"></div></td>
+                    </tr>
+                    <tr>
+                        <td>17</td>
+                        <td><span class="red-flag-item" data-text="Pinagtagpo pero hindi itinadhana">Pinagtagpo pero hindi itinadhana</span></td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/pinagtagpo901/200/200.jpg" alt="Pinagtagpo pero hindi itinadhana" class="red-flag-image"></div></td>
+                    </tr>
+                    <tr>
+                        <td>18</td>
+                        <td><span class="red-flag-item" data-text="Pikon">Pikon</span></td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/pikon234/200/200.jpg" alt="Pikon" class="red-flag-image"></div></td>
+                    </tr>
+                    <tr>
+                        <td>19</td>
+                        <td><span class="red-flag-item" data-text="Pikot si ex na may iba">Pikot si ex na may iba</span></td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/pikot567/200/200.jpg" alt="Pikot si ex na may iba" class="red-flag-image"></div></td>
+                    </tr>
+                    <tr>
+                        <td>20</td>
+                        <td><span class="red-flag-item" data-text="Pangit">Pangit</span></td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/pangit890/200/200.jpg" alt="Pangit" class="red-flag-image"></div></td>
+                    </tr>
+                    <tr>
+                        <td>21</td>
+                        <td><span class="red-flag-item" data-text="Pagod">Pagod</span></td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/pagod123/200/200.jpg" alt="Pagod" class="red-flag-image"></div></td>
+                    </tr>
+                    <tr>
+                        <td>22</td>
+                        <td><span class="red-flag-item" data-text="Pagtanggi">Pagtanggi</span></td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/pagtanggi456/200/200.jpg" alt="Pagtanggi" class="red-flag-image"></div></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification"></div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const redFlagItems = document.querySelectorAll('.red-flag-item');
+            const notification = document.getElementById('notification');
+            const maleVoiceBtn = document.getElementById('maleVoiceBtn');
+            const femaleVoiceBtn = document.getElementById('femaleVoiceBtn');
+            
+            let currentVoice = null;
+            let maleVoice = null;
+            let femaleVoice = null;
+            
+            // Load voices
+            function loadVoices() {
+                const voices = speechSynthesis.getVoices();
+                
+                // Find male and female voices (Tagalog if available)
+                maleVoice = voices.find(voice => voice.name.includes('male') || voice.name.includes('Male')) || 
+                           voices.find(voice => voice.lang.includes('tl')) || 
+                           voices.find(voice => voice.lang.includes('fil')) || 
+                           voices[0];
+                
+                femaleVoice = voices.find(voice => voice.name.includes('female') || voice.name.includes('Female')) || 
+                             voices.find(voice => voice.lang.includes('tl')) || 
+                             voices.find(voice => voice.lang.includes('fil')) || 
+                             voices[1] || voices[0];
+                
+                // Default to female voice
+                currentVoice = femaleVoice;
+                showNotification('Babaeng boses ang kasalukuyang ginagamit');
+            }
+            
+            // Load voices when available
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = loadVoices;
+            } else {
+                loadVoices();
+            }
+            
+            // Show notification
+            function showNotification(message) {
+                notification.textContent = message;
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+            
+            // Speak text
+            function speakText(text) {
+                // Cancel any ongoing speech
+                speechSynthesis.cancel();
+                
+                // Create new utterance
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'tl-PH'; // Tagalog (Philippines)
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                utterance.volume = 1;
+                
+                // Set voice
+                if (currentVoice) {
+                    utterance.voice = currentVoice;
+                }
+                
+                // Handle events
+                utterance.onstart = function() {
+                    event.target.classList.add('speaking');
+                };
+                
+                utterance.onend = function() {
+                    event.target.classList.remove('speaking');
+                };
+                
+                // Speak
+                speechSynthesis.speak(utterance);
+            }
+            
+            // Add click event to red flag items
+            redFlagItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const text = this.getAttribute('data-text');
+                    speakText(text);
+                });
+            });
+            
+            // Voice selection buttons
+            maleVoiceBtn.addEventListener('click', function() {
+                currentVoice = maleVoice;
+                showNotification('Lalaking boses ang kasalukuyang ginagamit');
+            });
+            
+            femaleVoiceBtn.addEventListener('click', function() {
+                currentVoice = femaleVoice;
+                showNotification('Babaeng boses ang kasalukuyang ginagamit');
+            });
+        });
+    </script>
+</body>
+</html>
